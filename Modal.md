@@ -64,12 +64,6 @@ Javascript
 const modals = document.querySelectorAll(".modal");
 
 if (modals[0]) {
-  const initialize = () => {
-    modals.forEach(modal => {
-      modal.classList.remove("is-active");
-    });
-  };
-
   const openModal = event => {
     event.preventDefault();
     const modalData = event.target.dataset.modal;
