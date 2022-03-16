@@ -5,7 +5,7 @@ HTML
 - 활성화 시, 자바스크립트를 작동하여 클래스명에 `is-active`가 추가되고, `::before` 선택자를 활용하여 배경을 어둡게 처리합니다.
   > 불필요하게 생겨나는 태그를 최소화하기 위하여 `::before` 선택자를 활용하였습니다.
 
-### :sparkles: Normal 기본구조
+### 🦄  Basic
 ```html
 <div id="changeDetails" class="modal change-details">
   <div class="dialog">
@@ -25,7 +25,7 @@ HTML
 ```
 - id값을 추가하면 `dataset`을 활용하여, 해당 모달이 활성화되도록 합니다.
 
-### :sparkles: Confirm Type
+### ✨ Confirm Type
  ```html
 <div class="modal modal-confirm">
   <div class="dialog">
@@ -43,7 +43,7 @@ HTML
 - 클래스명에 `modal-confirm`를 추가합니다.
    
       
-### :sparkles: Alert Type
+### ✨ Alert Type
 ```html
 <div class="modal modal-alert">
   <div class="dialog">
@@ -59,6 +59,7 @@ HTML
 
 Javascript
 -----
+### 🦄 Basic
 ```Javascript
 const modals = document.querySelectorAll(".modal");
 const alertModal = document.querySelector(".modal-alert");
