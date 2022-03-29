@@ -57,6 +57,149 @@
 - 클래스명에 `modal-alert`를 추가합니다.
 - 다른 모달 타입과는 달리 심플한 구조로 `modal-header`와 `아니오` 또는 `취소` 버튼 등이 없습니다.
 
+❤️‍🔥 CSS
+---
+```css
+.modal {
+  opacity: 0;
+  z-index: -1;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+
+  &::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+  }
+
+  &:is(.modal-confirm, .modal-alert) {
+    .dialog {
+      min-width: 25rem;
+      max-width: 25rem;
+      min-height: 10rem;
+      padding: 1.75rem 1.25rem 1.25rem;
+      gap: 0.75rem;
+      word-break: keep-all;
+      line-height: 1.25;
+    }
+
+    .modal-header {
+      display: none;
+    }
+
+    .modal-content,
+    .buttons {
+      padding: 0;
+    }
+  }
+
+  :is(.modal-header, .modal-content, .buttons) {
+    padding: 1.25rem;
+  }
+
+  .dialog {
+    min-width: 35rem;
+    max-width: 90vw;
+    max-height: 90%;
+    background-color: white;
+    border-radius: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    z-index: 30;
+    overflow: hidden;
+
+    &.small {
+      min-width: 25rem;
+    }
+  }
+
+  .modal-header {
+    flex: 0 0 auto;
+    position: relative;
+
+    .close {
+      position: absolute;
+      top: 18px;
+      right: 1.25rem;
+      width: 18px;
+      height: 18px;
+      background-image: linear-gradient(#333 0 0), linear-gradient(#333 0 0);
+      background-position: center;
+      background-size: 100% 2px, 2px 100%;
+      background-repeat: no-repeat;
+      transform: rotate(45deg);
+      cursor: pointer;
+    }
+  }
+
+  .modal-content {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .buttons {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: flex-end;
+
+    button {
+      border-radius: 0.35rem;
+      height: 36px;
+      padding: 0 2rem;
+    }
+  }
+
+  .btn-submit,
+  .btn-main {
+    background-color: rgb(118 130 248);
+    color: #fff;
+    box-shadow: 0 3px 9px -4px rgba(118, 130, 248, 1);
+  }
+
+  .btn-cancel {
+    color: $dark-secondary-color;
+  }
+}
+
+.modal.alert {
+  :is(.modal-header, .modal-content, .buttons) {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    gap: 0.5rem;
+  }
+}
+
+.modal-done,
+.modal-alert {
+  .modal-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .buttons {
+    margin-top: 0;
+    justify-content: center;
+  }
+}
+```
+
 🦄 Javascript
 ---
 ### ✨ Basic
