@@ -59,7 +59,7 @@
 
 ❤️‍🔥 CSS
 ---
-```css
+```scss
 .modal {
   opacity: 0;
   z-index: -1;
