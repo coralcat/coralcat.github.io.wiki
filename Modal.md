@@ -62,27 +62,40 @@
 ```scss
 .modal {
   opacity: 0;
-  z-index: -1;
   display: flex;
   flex-direction: column;
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
   width: 100%;
   height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: 0.2s;
+  transition: 0.25s;
+  z-index: -1;
 
   &::before {
     content: "";
     position: absolute;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.3);
+    background: rgba(0, 0, 0, 0.45);
+  }
+
+  &.modal-alert {
+    :is(.modal-header, .modal-content, .buttons) {
+      justify-content: center;
+      text-align: center;
+      gap: 0.5rem;
+    }
+
+    .modal-content {
+      align-items: center;
+    }
+
+    .buttons {
+      margin-top: 0;
+      justify-content: center;
+    }
   }
 
   &:is(.modal-confirm, .modal-alert) {
@@ -173,29 +186,6 @@
 
   .btn-cancel {
     color: $dark-secondary-color;
-  }
-}
-
-.modal.alert {
-  :is(.modal-header, .modal-content, .buttons) {
-    display: flex;
-    justify-content: center;
-    text-align: center;
-    gap: 0.5rem;
-  }
-}
-
-.modal-done,
-.modal-alert {
-  .modal-content {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .buttons {
-    margin-top: 0;
-    justify-content: center;
   }
 }
 ```
