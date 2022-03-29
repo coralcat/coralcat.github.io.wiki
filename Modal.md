@@ -1,5 +1,5 @@
 🦥 HTML
------
+---
 - 클래스명에 `modal`이 들어있고, 타입에 따라 클래스명 `modal-"name"`, `modal-confirm` 또는 `modal-alert`를 추가합니다.
   > 타입마다 모달 소스코드 구조가 달라서 부득이하게 3가지 타입의 모달이 구현되었습니다.
 - 활성화 시, 자바스크립트를 작동하여 클래스명에 `is-active`가 추가되고, `::before` 선택자를 활용하여 배경을 어둡게 처리합니다.
@@ -58,7 +58,7 @@
 - 다른 모달 타입과는 달리 심플한 구조로 `modal-header`와 `아니오` 또는 `취소` 버튼 등이 없습니다.
 
 🦄 Javascript
------
+---
 ### ✨ Basic
 ```Javascript
 const modals = document.querySelectorAll(".modal");
