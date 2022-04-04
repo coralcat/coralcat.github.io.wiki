@@ -1,4 +1,4 @@
-🦥 HTML
+✨ HTML
 ---
 - ~~스크롤이 행해지는 요소의 최하단에 `<div class="scroll-to-top"></div>` 추가합니다.~~
   > 모든 페이지에 적용하므로 스크립트로 해당 요소를 생성하도록 변경하였습니다.
@@ -10,7 +10,7 @@
 ```
 - 해당 소스코드를 페이지에 직접 넣지 않고, 스크립트로 생성합니다.
 
-❤️‍🔥 SCSS
+✨ SCSS
 ---
 ```scss
 $primary-color: #7682f8;
@@ -37,9 +37,8 @@ $secondary-color: #5b54c6;
 }
 ```
 
-🦄 Javascript
+✨ Javascript
 ---
-### ✨ Basic
 ```Javascript
 const content = document.querySelector(".content");
 const wrapper = document.querySelector(".content > .wrapper");
