@@ -3,14 +3,29 @@
 - 클래스명 `toggle`을 추가한 요소를 클릭하면 클래스명 `is-active`가 토글 됩니다.
 - 스위치 형태로 스타일을 변경하고 싶은 경우에는 클래스명 `toggle-switch`를 추가합니다.
 
+### ✨ Basic
 ```html
 <div class="toggle"></div>
 ```
 
+### ✨ Switch Type
+```html
+<div class="toggle toggle-switch"></div>
+```
+
 ❤️‍🔥 SCSS
 ---
+### ✨ Basic
+```scss
+.toggle {
+  cursor: pointer;
+}
+```
+
+### ✨ Basic
 ```scss
 $primary-color: #7682f8;
+
 .toggle {
   cursor: pointer;
 }
