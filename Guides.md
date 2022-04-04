@@ -1,12 +1,11 @@
-
-Modal
------
+🦥 HTML
+---
 - 클래스명에 `modal`이 들어있고, 타입에 따라 클래스명 `modal-"name"`, `modal-confirm` 또는 `modal-alert`를 추가합니다.
   > 타입마다 모달 소스코드 구조가 달라서 부득이하게 3가지 타입의 모달이 구현되었습니다.
 - 활성화 시, 자바스크립트를 작동하여 클래스명에 `is-active`가 추가되고, `::before` 선택자를 활용하여 배경을 어둡게 처리합니다.
   > 불필요하게 생겨나는 태그를 최소화하기 위하여 `::before` 선택자를 활용하였습니다.
 
-### :sparkles: Normal 기본구조
+### ✨ Basic
 ```html
 <div id="changeDetails" class="modal change-details">
   <div class="dialog">
@@ -26,7 +25,7 @@ Modal
 ```
 - id값을 추가하면 `dataset`을 활용하여, 해당 모달이 활성화되도록 합니다.
 
-### :sparkles: Confirm Type
+### ✨ Confirm Type
  ```html
 <div class="modal modal-confirm">
   <div class="dialog">
@@ -44,7 +43,7 @@ Modal
 - 클래스명에 `modal-confirm`를 추가합니다.
    
       
-### :sparkles: Alert Type
+### ✨ Alert Type
 ```html
 <div class="modal modal-alert">
   <div class="dialog">
@@ -58,7 +57,175 @@ Modal
 - 클래스명에 `modal-alert`를 추가합니다.
 - 다른 모달 타입과는 달리 심플한 구조로 `modal-header`와 `아니오` 또는 `취소` 버튼 등이 없습니다.
 
-### :sparkles: Javascript
+❤️‍🔥 SCSS
+---
+```scss
+.modal {
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.25s;
+  z-index: -1;
+
+  &::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.45);
+  }
+
+  &.modal-alert {
+    :is(.modal-header, .modal-content, .buttons) {
+      justify-content: center;
+      text-align: center;
+      gap: 0.5rem;
+    }
+
+    .modal-content {
+      align-items: center;
+    }
+
+    .buttons {
+      margin-top: 0;
+      justify-content: center;
+    }
+  }
+
+  &:is(.modal-confirm, .modal-alert) {
+    .dialog {
+      min-width: 25rem;
+      max-width: 25rem;
+      min-height: 10rem;
+      padding: 1.75rem 1.25rem 1.25rem;
+      gap: 0.75rem;
+      word-break: keep-all;
+      line-height: 1.25;
+    }
+
+    .modal-header {
+      display: none;
+    }
+
+    .modal-content,
+    .buttons {
+      padding: 0;
+    }
+  }
+
+  :is(.modal-header, .modal-content, .buttons) {
+    padding: 1.25rem;
+  }
+
+  .dialog {
+    min-width: 35rem;
+    max-width: 90vw;
+    max-height: 90%;
+    background-color: white;
+    border-radius: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    z-index: 30;
+    overflow: hidden;
+
+    &.small {
+      min-width: 25rem;
+    }
+  }
+
+  .modal-header {
+    flex: 0 0 auto;
+    position: relative;
+
+    .close {
+      position: absolute;
+      top: 18px;
+      right: 1.25rem;
+      width: 18px;
+      height: 18px;
+      background-image: linear-gradient(#333 0 0), linear-gradient(#333 0 0);
+      background-position: center;
+      background-size: 100% 2px, 2px 100%;
+      background-repeat: no-repeat;
+      transform: rotate(45deg);
+      cursor: pointer;
+    }
+  }
+
+  .modal-content {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .buttons {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: flex-end;
+
+    button {
+      border-radius: 0.35rem;
+      height: 36px;
+      padding: 0 2rem;
+    }
+  }
+
+  .btn-submit,
+  .btn-main {
+    background-color: rgb(118 130 248);
+    color: #fff;
+    box-shadow: 0 3px 9px -4px rgba(118, 130, 248, 1);
+  }
+
+  .btn-cancel {
+    color: $dark-secondary-color;
+  }
+}
+```
+
+🦄 Javascript
+---
+### ✨ Basic
+```Javascript
+const modals = document.querySelectorAll(".modal");
+
+if (modals[0]) {
+  const openModal = event => {
+    event.preventDefault();
+    const modalData = event.target.dataset.modal;
+    const targetModal = document.getElementById(modalData);
+    if (targetModal) {
+      targetModal.classList.add("is-active");
+    }
+  };
+
+  const modalButtons = document.querySelectorAll("[data-modal]");
+  modalButtons.forEach(button => {
+    button.addEventListener("click", openModal);
+  });
+
+  const closeModal = event => {
+    const modal = event.target.closest(".modal");
+    modal.classList.remove("is-active");
+  };
+
+  const closeButtons = document.querySelectorAll(".close");
+  if (closeButtons) {
+    closeButtons.forEach(close => {
+      close.addEventListener("click", closeModal);
+    });
+  }
+}
+```
+
+중첩모달의 경우
 ```Javascript
 const modals = document.querySelectorAll(".modal");
 const alertModal = document.querySelector(".modal-alert");
