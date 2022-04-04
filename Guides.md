@@ -58,7 +58,7 @@
 - 클래스명에 `modal-alert`를 추가합니다.
 - 다른 모달 타입과는 달리 심플한 구조로 `modal-header`와 `아니오` 또는 `취소` 버튼 등이 없습니다.
 
-❤️‍🔥 SCSS
+### ❤️‍🔥 SCSS
 ```scss
 .modal {
   opacity: 0;
@@ -190,7 +190,7 @@
 }
 ```
 
-🦄 Javascript
+### 🦄 Javascript
 ### ✨ Basic
 ```Javascript
 const modals = document.querySelectorAll(".modal");
