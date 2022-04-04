@@ -22,7 +22,7 @@
 }
 ```
 
-### ✨ Basic
+### ✨ Switch Type
 ```scss
 $primary-color: #7682f8;
 
