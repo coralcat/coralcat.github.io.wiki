@@ -1,4 +1,4 @@
-🦥 Modal
+# 🦥 Modal
 ---
 ## ❤️‍🔥 HTML
 - 클래스명에 `modal`이 들어있고, 타입에 따라 클래스명 `modal-"name"`, `modal-confirm` 또는 `modal-alert`를 추가합니다.
