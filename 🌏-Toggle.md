@@ -13,6 +13,17 @@
 <div class="toggle toggle-switch"></div>
 ```
 
+### ✨ Advanced
+```html
+<div class="toggle toggle-switch toggle-controller" data-toggle="alarm-services"></div>
+<div class="toggle toggle-switch" data-toggle="alarm-services"></div>
+<div class="toggle toggle-switch" data-toggle="alarm-services"></div>
+<div class="toggle toggle-switch" data-toggle="alarm-services"></div>
+<div class="toggle toggle-switch" data-toggle="alarm-services"></div>
+```
+- 토글이 여러 개인 경우, `dataset`을 활용하여 구분합니다.
+- 한 개의 컨트롤러가 전체 토글을 통제하는 경우에 해당 `dataset`의 토글 전체를 활성화 하거나 해제합니다.
+
 ❤️‍🔥 SCSS
 ---
 ### ✨ Basic
@@ -66,6 +77,7 @@ $primary-color: #7682f8;
 
 🦄 Javascript
 ---
+### ✨ Basic
 ```Javascript
 const toggles = document.querySelectorAll(".toggle");
 if (toggles) {
@@ -77,3 +89,32 @@ if (toggles) {
   });
 }
 ```
+- 토글을 클릭하면 해당 요소에 클래스명 `is-active`를 추가합니다.
+
+### ✨ Advanced
+```Javascript
+const dataToggles = document.querySelectorAll("[data-toggle]");
+const controllers = document.querySelectorAll(".toggle-controller");
+controllers.forEach(controller => {
+  controller.addEventListener("click", event => {
+    const toggleName = event.target.dataset.toggle;
+    const toggles = document.getElementsByName(toggleName);
+
+    if (!controller.classList.contains("is-active")) {
+      dataToggles.forEach(toggle => {
+        event.target.dataset.toggle === toggle.dataset.toggle && (toggle.classList = controller.classList);
+      });
+    }
+  });
+  dataToggles.forEach(toggle => {
+    if (!toggle.classList.contains(".controller")) {
+      toggle.addEventListener("click", () => {
+        toggle.classList.contains("is-active") && controller.classList.add("is-active");
+      });
+    }
+  });
+});
+```
+- `dataset`을 가진 토글과 그 중에 클래스명 `toggle-controller`가 들어있는 컨트롤러를 찾습니다.
+- 컨트롤러 토글을 클릭하면 해당 요소의 `dataset`과 클래스명 `is-active`의 상태를 파악합니다.
+- `dataset`이 동일한 나머지 요소들과 컨트롤러는 토글이 활성화 되어있는 경우에는 전체 비활성화, 비활성화 되어있는 경우에는 전체 활성화 합니다.
