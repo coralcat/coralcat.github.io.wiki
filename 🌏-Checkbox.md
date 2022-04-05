@@ -1,6 +1,6 @@
 🦥 HTML
 ---
-
+### ✨ Basic
 ```html
 <div class="checkbox">
   <input type="checkbox" id="status-change" name="item-status" />
@@ -9,6 +9,29 @@
 ```
 - 체크박스를 클릭하면 클래스명 `is-active`을 토글합니다.
 - 스타일을 유연하게 주기 위해서 클래스명 `checkbox` 안에 체크박스 타입의 `input`과 꾸며주는 역할의 `label`을 추가합니다.
+
+### ✨ Advanced
+```html
+<div class="checkbox">
+  <input id="createKeywordCheckAll" type="checkbox" name="createKeywordCheck" class="check-all" />
+  <label for="createKeywordCheckAll"></label>
+</div>
+
+<div class="checkbox">
+  <input id="check1" type="checkbox" name="createKeywordCheck" />
+  <label for="check1"></label>
+</div>
+
+<div class="checkbox">
+  <input id="check2" type="checkbox" name="createKeywordCheck" />
+  <label for="check2"></label>
+</div>
+
+<div class="checkbox">
+  <input id="check3" type="checkbox" name="createKeywordCheck" />
+  <label for="check3"></label>
+</div>
+```
 
 ❤️‍🔥 SCSS
 ---
